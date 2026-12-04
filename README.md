@@ -4,6 +4,11 @@ The official **Tales of Conquer** bot for your own Discord server: it links
 your community to the game, so what happens in TalesCO shows up where your
 players already talk.
 
+**[➕ Add the bot to your server](https://discord.com/oauth2/authorize?client_id=1578482723926843633&scope=bot+applications.commands&permissions=805374976&integration_type=0)**
+
+Open source: read exactly what it does, check it is safe, and help improve it
+(see [Contributing](#contributing)).
+
 ## Features
 
 | Feature | Status |
@@ -29,8 +34,8 @@ guild's own server instead — and move it back at any time.
 
 1. **Link your Discord** to your TalesCO account on the website (your profile,
    Discord tab). Every member who wants to chat from Discord does this once.
-2. **Add the bot** to your server with its install link. You need the
-   *Manage Server* permission in that server.
+2. **[Add the bot](https://discord.com/oauth2/authorize?client_id=1578482723926843633&scope=bot+applications.commands&permissions=805374976&integration_type=0)** to your server. You need the *Manage Server*
+   permission in that server.
 3. **Pick a channel** for guild chat — any text channel; create one first if
    you like. Then, as the **guild leader** in the game, run:
 
@@ -100,6 +105,28 @@ what members type in the guild chat channel, and nothing else) and
   game knows where to post. Disconnecting removes them.
 - Discord user ids, only to look up whether a member's Discord is linked to
   a character in the guild.
+
+## Privacy and safety
+
+- The bot reads **only** the guild chat channel you connect. It never reads
+  any other channel, direct messages, or your members' presence.
+- It stores no message: each line is passed to the game and forgotten.
+- It holds no password and no game account data. Members link their Discord
+  on the TalesCO website, never through the bot.
+- It can't moderate, kick, ban, or change your server: it only manages its
+  own two roles, the connected channel's permissions for them, and its own
+  webhook.
+- Disconnect or remove the bot at any time: its roles and webhook go away,
+  your channel and its history stay.
+- All of it is in this repository: what you read here is what runs.
+
+## Contributing
+
+Issues and pull requests are welcome, from bug reports to new features for
+community servers. Keep pull requests small and focused, describe what they
+change and why, and make sure `yarn typecheck` passes. Never put a token,
+host or other secret in a commit: deployment values live only in
+`config.json`, which is not tracked.
 
 ## Running it yourself (development)
 
