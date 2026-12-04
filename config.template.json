@@ -1,0 +1,24 @@
+{
+  "discord": {
+    "token": "YOUR_BOT_TOKEN",
+    "clientId": "000000000000000000"
+  },
+  "api": {
+    "baseUrl": "http://api.example.invalid:8080",
+    "tokenHeader": "x-example-token",
+    "token": "YOUR_API_TOKEN",
+    "paths": {
+      "events": "/example/events",
+      "sweep": "/example/sweep",
+      "member": "/example/members/{discordId}",
+      "server": "/example/servers/{serverId}",
+      "eligibility": "/example/servers/{serverId}/eligibility",
+      "guildChat": "/example/guild-chat"
+    }
+  },
+  "links": {
+    "website": "https://example.com",
+    "linkDiscord": "https://example.com/profile"
+  },
+  "syncMinutes": 5
+}

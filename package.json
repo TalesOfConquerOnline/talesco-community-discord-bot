@@ -1,0 +1,27 @@
+{
+  "name": "talesco-community-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bring your TalesCO guild chat into your own Discord server.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "dev": "tsc -p . && node dist/index.js",
+    "typecheck": "tsc -p . --noEmit",
+    "deploy-commands": "node dist/deployCommands.js",
+    "invite-url": "node dist/inviteUrl.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "yarn@1.22.22"
+}

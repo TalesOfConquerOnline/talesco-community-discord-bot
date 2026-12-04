@@ -1,0 +1,103 @@
+# TalesCO Community Bot
+
+Bring your guild's chat from **Tales of Conquer** into your own Discord server.
+
+- Every line of guild chat in the game appears in a channel of your server,
+  posted under the speaking character's name and face.
+- Guild members answer from Discord and their message reaches guild chat in
+  the game, under their own character's name.
+- Two roles follow the game: **Guild Member** for everyone whose linked
+  character is in the guild, **Guild Leader** for the guild leader. Joining,
+  leaving or being kicked in the game moves the roles within seconds.
+
+## Set it up for your guild
+
+1. **Link your Discord** to your TalesCO account on the website (your profile,
+   Discord tab). Every member who wants to chat from Discord does this once.
+2. **Add the bot** to your server with its install link. You need the
+   *Manage Server* permission in that server.
+3. **Pick a channel** for guild chat — any text channel; create one first if
+   you like. Then, as the **guild leader** in the game, run:
+
+   ```
+   /talesco connect channel:#your-channel
+   ```
+
+   and press **Connect**. The channel becomes private to the two roles (and
+   your admins).
+
+That's it. Rename the channel and the roles as you like: the bot follows
+them by id and never renames anything.
+
+### Commands
+
+All commands need the *Manage Server* permission.
+
+| Command | What it does |
+|---|---|
+| `/talesco connect channel:#x` | Connects your guild to this server (guild leader only). Run it again to move to another channel. |
+| `/talesco disconnect` | Stops guild chat here. The channel and its history stay; the two roles are removed. |
+| `/talesco status` | Shows the connected guild, channel and roles, and warns about missing permissions. |
+
+### Good to know
+
+- One guild per server, one server per guild.
+- Your **Discord character** (chosen on your website profile) is the one that
+  counts: its guild decides your roles and it speaks for you.
+- Only members whose Discord character is in the guild can post into the
+  game; others get a short hint that disappears.
+- If the guild is disbanded in the game, or the bot is removed from the
+  server, guild chat is disconnected.
+- If you delete the guild chat channel, guild chat is disconnected; run
+  `/talesco connect` again with a new channel. Deleted roles or the webhook
+  are put back on their own.
+- Keep the bot's role **above** Guild Member and Guild Leader in your role
+  list, so it can hand them out.
+
+## Permissions
+
+The bot asks for as little as it can:
+
+| Permission | Why |
+|---|---|
+| View Channels | Read the guild chat channel. |
+| Send Messages | Post the short hints when a message cannot reach the game. |
+| Read Message History | Open the channel's history to the guild roles (a bot can only grant what it holds). |
+| Manage Roles | Create the two roles, give and take them, and make the channel private to them. |
+| Manage Webhooks | Game messages are posted through a webhook in the channel. |
+
+It never creates, renames or deletes channels, and never touches any role
+it did not create.
+
+It also uses two privileged gateway intents: **Message Content** (to read
+what members type in the guild chat channel, and nothing else) and
+**Server Members** (to give the roles when someone joins).
+
+## What it reads and stores
+
+- Messages in the connected guild chat channel only, to relay them to the
+  game. Messages elsewhere are ignored.
+- Your server's id, the channel id, the two role ids and the webhook, so the
+  game knows where to post. Disconnecting removes them.
+- Discord user ids, only to look up whether a member's Discord is linked to
+  a character in the guild.
+
+## Running it yourself (development)
+
+Requires Node.js 22+.
+
+```
+cp config.template.json config.json   # fill in your own values
+yarn install
+yarn build
+yarn deploy-commands                  # register the slash commands
+yarn invite-url                       # print the install link
+yarn start
+```
+
+`config.json` holds every secret and endpoint and is never committed. With
+Docker, mount it at `/app/config.json`.
+
+## License
+
+MIT

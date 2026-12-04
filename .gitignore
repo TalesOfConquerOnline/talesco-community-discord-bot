@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Real configuration: secrets, hosts and paths. Only config.template.json is tracked.
+config.json
+*.local.json
+.env
