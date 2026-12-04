@@ -4,8 +4,8 @@ import { syncAll, syncMember } from './sync.js';
 
 /**
  * Live updates from the game (server-sent events): a linked member joined
- * or left a guild, switched their Discord character, or a guild was
- * disbanded. The periodic sync is the safety net for anything missed while
+ * or left a guild, switched their Discord character, a guild was
+ * disbanded, or a guild's chat moved between servers. The periodic sync is the safety net for anything missed while
  * the stream was down; one runs after every reconnect.
  */
 
@@ -17,7 +17,7 @@ const RETRY_MAX_MS = 60_000;
 
 function handle(client: Client, event: GameEvent): void {
   if (event.type === 'member.sync' && 'discordId' in event) void syncMember(client, event.discordId);
-  else if (event.type === 'guild.gone') void syncAll(client);
+  else if (event.type === 'guild.gone' || event.type === 'guild.moved') void syncAll(client);
 }
 
 async function readStream(client: Client, body: ReadableStream<Uint8Array>, abort: AbortController): Promise<void> {

@@ -32,12 +32,12 @@ export const talescoCommand = new SlashCommandBuilder()
   .addSubcommand((sub) =>
     sub
       .setName('connect')
-      .setDescription('Connect your guild: its chat goes to a channel here, and back.')
+      .setDescription('Move your guild chat to a channel here (guild leader only).')
       .addChannelOption((option) =>
         option.setName('channel').setDescription('The channel for guild chat (it becomes private to the guild).').addChannelTypes(ChannelType.GuildText).setRequired(true),
       ),
   )
-  .addSubcommand((sub) => sub.setName('disconnect').setDescription('Stop guild chat in this server.'))
+  .addSubcommand((sub) => sub.setName('disconnect').setDescription('Move your guild chat back to the official TalesCO server.'))
   .addSubcommand((sub) => sub.setName('status').setDescription('Show what is connected here.'));
 
 const REFUSALS: Record<Refusal, () => string> = {
@@ -47,7 +47,6 @@ const REFUSALS: Record<Refusal, () => string> = {
   not_leader: () => 'Only the guild leader can connect a guild.',
   guild_elsewhere: () => 'Your guild is already connected to another Discord server. Run `/talesco disconnect` there first.',
   server_taken: () => 'This server is already connected to another guild.',
-  official_channel: () => 'Your guild is being set up for this. Please try again in a few minutes.',
 };
 
 const UNAVAILABLE = 'The game server cannot be reached right now. Please try again later.';
@@ -106,8 +105,9 @@ async function connect(interaction: ChatInputCommandInteraction<'cached'>): Prom
   const cancel = new ButtonBuilder().setCustomId('talesco-connect-no').setLabel('Cancel').setStyle(ButtonStyle.Secondary);
   const prompt = await interaction.editReply({
     content:
-      `Connect **${verdict.guild.name}** to ${channel}?\n` +
+      `Move **${verdict.guild.name}** guild chat to ${channel}?\n` +
       `• Guild chat from the game is posted there, and members can answer from Discord.\n` +
+      `• The guild's channel in the official TalesCO server is removed. \`/talesco disconnect\` brings it back.\n` +
       `• ${channel} becomes private: only the **${MEMBER_ROLE_NAME}** and **${LEADER_ROLE_NAME}** roles (and admins) can see it.\n` +
       `• Members get the roles when their Discord is linked to a character in the guild.`,
     components: [new ActionRowBuilder<ButtonBuilder>().addComponents(confirm, cancel)],
@@ -144,7 +144,7 @@ async function connect(interaction: ChatInputCommandInteraction<'cached'>): Prom
     // A reconnect to another channel: the old channel's webhook goes.
     if (previous && previous.channelId !== channel.id) await dismantle(guild, { ...previous, memberRoleId: '', leaderRoleId: '' }, null);
     track({ serverId: guild.id, guildId: result.guild.id, guildName: result.guild.name, channelId: channel.id, memberRoleId: memberRole.id, leaderRoleId: leaderRole.id });
-    await interaction.editReply(`Connected **${result.guild.name}** to ${channel}. Members get their roles within a minute.`);
+    await interaction.editReply(`**${result.guild.name}** guild chat is now in ${channel}. Members get their roles within a minute.`);
     void syncAll(interaction.client);
   } catch (error) {
     for (const role of made) await role.delete('TalesCO guild chat not connected').catch(() => undefined);
@@ -162,10 +162,10 @@ async function disconnect(interaction: ChatInputCommandInteraction<'cached'>): P
       await interaction.editReply('Nothing is connected in this server.');
       return;
     }
-    await dismantle(guild, record, 'Guild chat was disconnected from the game.');
+    await dismantle(guild, record, 'Guild chat moved back to the official TalesCO server.');
     await api.disconnect(guild.id);
     forget(guild.id);
-    await interaction.editReply('Disconnected. The channel stays, with its history; the guild roles were removed.');
+    await interaction.editReply('Guild chat is back in the official TalesCO server. This channel stays, with its history; the two guild roles were removed.');
   } catch (error) {
     await interaction.editReply(apiTrouble(error));
   }
@@ -182,7 +182,7 @@ async function status(interaction: ChatInputCommandInteraction<'cached'>): Promi
           `Channel: <#${record.channelId}>`,
           `Roles: <@&${record.memberRoleId}>, <@&${record.leaderRoleId}>`,
         ]
-      : ['Nothing is connected. The guild leader can run `/talesco connect`.'];
+      : ['Nothing is connected: this guild chat lives in the official TalesCO server. The guild leader can run `/talesco connect`.'];
     if (problems.length) lines.push('', ...problems.map((p) => `⚠️ ${p}`));
     await interaction.editReply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
   } catch (error) {

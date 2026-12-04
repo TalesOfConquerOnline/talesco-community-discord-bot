@@ -10,10 +10,11 @@ import { config } from './config.js';
  *   else holding either loses it. Only these two roles are ever touched.
  * - Repair: a role or the webhook deleted by hand is put back. Names are
  *   never changed: a server may rename the channel and the roles. A deleted
- *   CHANNEL disconnects the server (the bot cannot create channels; an
- *   admin connects again with a new one).
+ *   CHANNEL disconnects the server (the bot cannot create channels; the
+ *   leader connects again with a new one).
  * - Cleanup: a guild that no longer exists in the game, or a server the
- *   bot was removed from, is disconnected.
+ *   bot was removed from, is disconnected (a disconnected guild's chat goes
+ *   back to the official server).
  *
  * Runs at start-up, every few minutes, and for single members on events.
  * Every change runs one at a time.

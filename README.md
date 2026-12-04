@@ -2,6 +2,10 @@
 
 Bring your guild's chat from **Tales of Conquer** into your own Discord server.
 
+Every guild starts with a private guild chat channel in the official TalesCO
+Discord server. With this bot, the guild leader can move that chat into the
+guild's own server instead — and move it back at any time.
+
 - Every line of guild chat in the game appears in a channel of your server,
   posted under the speaking character's name and face.
 - Guild members answer from Discord and their message reaches guild chat in
@@ -24,7 +28,8 @@ Bring your guild's chat from **Tales of Conquer** into your own Discord server.
    ```
 
    and press **Connect**. The channel becomes private to the two roles (and
-   your admins).
+   your admins), and your guild's channel in the official TalesCO server is
+   removed: your guild chat now lives here.
 
 That's it. Rename the channel and the roles as you like: the bot follows
 them by id and never renames anything.
@@ -35,21 +40,22 @@ All commands need the *Manage Server* permission.
 
 | Command | What it does |
 |---|---|
-| `/talesco connect channel:#x` | Connects your guild to this server (guild leader only). Run it again to move to another channel. |
-| `/talesco disconnect` | Stops guild chat here. The channel and its history stay; the two roles are removed. |
+| `/talesco connect channel:#x` | Moves your guild chat to this server (guild leader only). Run it again to move to another channel. |
+| `/talesco disconnect` | Moves your guild chat back to the official TalesCO server. This channel and its history stay; the two roles are removed. |
 | `/talesco status` | Shows the connected guild, channel and roles, and warns about missing permissions. |
 
 ### Good to know
 
-- One guild per server, one server per guild.
+- Guild chat lives in one place at a time: the official TalesCO server, or
+  your own. One guild per server, one server per guild.
 - Your **Discord character** (chosen on your website profile) is the one that
   counts: its guild decides your roles and it speaks for you.
 - Only members whose Discord character is in the guild can post into the
   game; others get a short hint that disappears.
-- If the guild is disbanded in the game, or the bot is removed from the
-  server, guild chat is disconnected.
-- If you delete the guild chat channel, guild chat is disconnected; run
-  `/talesco connect` again with a new channel. Deleted roles or the webhook
+- If the bot is removed from your server, or the guild chat channel is
+  deleted, your guild chat goes back to the official TalesCO server. Run
+  `/talesco connect` again to bring it back here.
+- If the guild is disbanded in the game, guild chat is disconnected. Deleted roles or the webhook
   are put back on their own.
 - Keep the bot's role **above** Guild Member and Guild Leader in your role
   list, so it can hand them out.

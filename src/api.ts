@@ -73,7 +73,7 @@ export interface Sweep {
   members: { discordId: string; guildId: number; leader: boolean }[];
 }
 
-export type Refusal = 'not_linked' | 'no_character' | 'no_guild' | 'not_leader' | 'guild_elsewhere' | 'server_taken' | 'official_channel';
+export type Refusal = 'not_linked' | 'no_character' | 'no_guild' | 'not_leader' | 'guild_elsewhere' | 'server_taken';
 
 export type Eligibility = { ok: true; guild: { id: number; name: string }; reconnect: boolean } | { ok: false; reason: Refusal };
 
