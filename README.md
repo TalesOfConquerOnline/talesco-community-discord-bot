@@ -1,6 +1,17 @@
 # TalesCO Community Bot
 
-Bring your guild's chat from **Tales of Conquer** into your own Discord server.
+The official **Tales of Conquer** bot for your own Discord server: it links
+your community to the game, so what happens in TalesCO shows up where your
+players already talk.
+
+## Features
+
+| Feature | Status |
+|---|---|
+| **Guild chat** — your guild's in-game chat in a channel of your server, both ways, with Guild Member and Guild Leader roles that follow the game | Available |
+| More game features for your server | Coming |
+
+## Guild chat
 
 Every guild starts with a private guild chat channel in the official TalesCO
 Discord server. With this bot, the guild leader can move that chat into the
@@ -14,7 +25,7 @@ guild's own server instead — and move it back at any time.
   character is in the guild, **Guild Leader** for the guild leader. Joining,
   leaving or being kicked in the game moves the roles within seconds.
 
-## Set it up for your guild
+### Set it up for your guild
 
 1. **Link your Discord** to your TalesCO account on the website (your profile,
    Discord tab). Every member who wants to chat from Discord does this once.
@@ -62,7 +73,9 @@ All commands need the *Manage Server* permission.
 
 ## Permissions
 
-The bot asks for as little as it can:
+The bot asks for as little as it can. These are what guild chat needs; a new
+feature that needs more will say so before you grant it.
+
 
 | Permission | Why |
 |---|---|

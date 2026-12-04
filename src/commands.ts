@@ -26,7 +26,7 @@ import { createRole, createWebhook, dismantle, forget, LEADER_ROLE_NAME, lockCha
 
 export const talescoCommand = new SlashCommandBuilder()
   .setName('talesco')
-  .setDescription('Bring your TalesCO guild chat into this server.')
+  .setDescription('Tales of Conquer in this server: guild chat and more.')
   .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
   .setContexts(0) // servers only
   .addSubcommand((sub) =>

@@ -2,7 +2,7 @@
   "name": "talesco-community-discord-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "Bring your TalesCO guild chat into your own Discord server.",
+  "description": "The official Tales of Conquer bot for your own Discord server.",
   "license": "MIT",
   "type": "module",
   "engines": {
